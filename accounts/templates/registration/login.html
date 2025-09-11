@@ -1,0 +1,16 @@
+{% extends 'blogs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+<h3 class="display-5 fw-bold">Log in to Blogs</h3>
+{% endblock page_header %}
+
+{% block content %}
+    <form action="{% url 'accounts:login' %}" method="post">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+
+        <button type="submit" class="btn btn-primary fw-bold">Log In</button>
+    </form>
+
+{% endblock content %}

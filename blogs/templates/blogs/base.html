@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="A website to document your personal journeys and share them with the whole world">
+    <meta name="author" content="Isaac Stephen">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blogs</title>
+
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% load static %}
+
+     <style>
+        body {
+            font-family: 'Courier New', serif;
+            font-weight: 600;
+        }
+
+         .bg-dark,
+        .bg-dark a {
+            color: white;
+        }
+
+         .bg-light-black {
+            background-color: #2c2c2c;
+                    }
+
+         .bg-light-black:focus {
+            background-color: #2c2c2c;
+            color: white;
+            border-color: white;
+            box-shadow: none;
+                    }
+         .custom-placeholder::placeholder {
+            color: white;
+            opacity: 1;
+            border-color: white;
+            box-shadow: none;
+                    }
+
+         .custom-placeholder:focus {
+            outline: 2px solid white;
+            box-shadow: none;
+                    }
+    }
+    </style>
+</head>
+<body class="pt-5 bg-dark text-white">
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-light-black fixed-top">
+        <div class="container-fluid pb-0">
+            <a class="navbar-brand position-absolute start-50 translate-middle-x mb-2 fs-1 fw-bold"
+               style="font-family: 'Courier New', monospace; font-size: 1.5rem;"
+               href="{% url 'blogs:home_page' %}">
+                Blogs
+                 <img src="{% static 'brand_image.png' %}"
+                      alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse ms-auto" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link disabled text-info ms-3">Hello, {{user.username}}&nbsp&nbsp&nbsp&nbsp
+                        &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link active mb-2 ms-3" aria-current="page" href="{% url 'blogs:blogs' %}">Community</a>
+                    </li>
+                </ul> <!-- End of left side of navbar -->
+
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <form class="container-fluid justify-content-start"
+                                  action="{% url 'accounts:logout' %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-info me-0 mb-2" type="submit">Logout</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <form class="container-fluid justify-content-start"
+                                  action="{% url 'accounts:login' %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-info me-0 mb-2" type="submit">Login</button>
+                            </form>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item">
+                            <form class="container-fluid justify-content-start"
+                                  action="{% url 'accounts:register' %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-info me-0 mb-2 type="submit"">Register</button>
+                            </form>
+                        </li>
+                </ul> <!-- End of right side of navbar -->
+            </div> <!-- End of collapsible navbar -->
+        </div> <!-- Closes nav container -->
+    </nav> <!-- End of entire navbar -->
+
+<main class="container">
+    <div class="pb-1 pt-5 mb-3 border-bottom">
+        {% block page_header %}{% endblock page_header %}
+    </div>
+
+    <div>
+        {% block content %}{% endblock content %}
+    </div>
+</main>
+
+</body>
+</html>

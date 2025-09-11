@@ -1,0 +1,35 @@
+{% extends 'blogs/base.html' %}
+
+{% block page_header %}
+<h1 class="fw-bold d-inline">{{blog}}</h1> {% if request.user != blog.owner %} - <span class="text-light">{{blog.owner}}</span> {% endif %}
+{% endblock page_header %}
+
+{% block content %}
+
+    {% if blog.owner == request.user %}
+        <p><a class="link-light link-underline-opacity-0 link-offset-3-hover link-underline-opacity-75-hover"
+              href="{% url 'blogs:new_post' blog.id %}">Create New Post</a></p>
+    {% endif %}
+
+    <h5 class="fw-bold">Posts:<br></h5>
+
+        {% for post in posts %}
+            <div class="card bg-light-black text-light border-light">
+                <div class="card-header pb-1 border-light">
+                    <h4 class="fw-bold d-inline">{{post.date_added|date:"F j,Y  g:i A"}}</h4>
+                    {% if blog.owner == request.user %}
+                     - <span><small><a class="link-light link-underline-opacity-0 link-offset-3-hover link-underline-opacity-75-hover"
+                                       href="{% url 'blogs:edit_post' post.id%}">Edit Post</a></small></span>
+                    {% endif %}
+                </div>
+              <div class="card-body">
+                <p class="card-text fw-light">{{post.text}}</p>
+              </div>
+            </div>
+            <br>
+        {% empty %}
+            <p>No posts have been created for this blog yet</p>
+        {% endfor %}
+    </ul>
+
+{% endblock content %}

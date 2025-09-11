@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+<h3 class="display-5 fw-bold">Register a Blogs account</h3>
+{% endblock page_header %}
+
+{% block content %}
+
+    <form action="{% url 'accounts:register' %}" method="post">
+        {% csrf_token %}
+        {{form.as_div}}
+        <br>
+        <button type="submit" class="btn btn-primary fw-bold">Register</button>
+    </form>
+
+{% endblock content %}

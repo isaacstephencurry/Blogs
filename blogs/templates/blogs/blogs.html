@@ -1,0 +1,38 @@
+{% extends 'blogs/base.html' %}
+
+{% block page_header %}
+    <h3 class="display-5 fw-bold">Community</h3>
+{% endblock page_header %}
+
+{% block content %}
+
+<small><p><a class="link-light link-underline-opacity-0 link-offset-3-hover link-underline-opacity-75-hover"
+             href="{% url 'blogs:new_blog' %}">Start New Blog</a></p></small>
+
+    <ul>
+        <h2 class="fw-bold">Community Blogs</h2>
+        {% for blog in community_blogs %}
+            <li>
+                <p><a class="link-light link-underline-opacity-0 link-offset-3-hover link-underline-opacity-75-hover"
+                      href="{% url 'blogs:blog' blog.id %}">{{blog}} - {{blog.owner}}</a></p>
+            </li>
+        {% empty %}
+            <p>
+                Nothing to see here!
+            </p>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+        <h2 class="fw-bold"><br>My Blogs</h2>
+        {% for blog in user_blogs %}
+            <li>
+                <p><a class="link-light link-underline-opacity-0 link-offset-3-hover link-underline-opacity-75-hover"
+                      href="{% url 'blogs:blog' blog.id %}">{{blog}}</a></p>
+            </li>
+        {% empty %}
+            <p>No blogs added yet, why don't we change that!</p>
+        {% endfor %}
+        {% endif %}
+    </ul>
+
+{% endblock content %}

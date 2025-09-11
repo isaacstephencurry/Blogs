@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+    <h3 class="display-5 fw-bold"><a href="{% url 'blogs:blog' blog.id %}">{{blog}}</a></h3>
+{% endblock page_header %}
+
+{% block content %}
+    <p>Edit Post:</p>
+
+    <form action="{% url 'blogs:edit_post' post.id %}" method='post'>
+        {% csrf_token %}
+        {% bootstrap_form form %}
+       <button type="submit" class="btn btn-primary fw-bold">Update</button>
+    </form>
+
+{% endblock content %}

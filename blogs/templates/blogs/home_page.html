@@ -1,0 +1,14 @@
+{% extends 'blogs/base.html' %}
+
+{% block page_header %}
+    <div class="mt-4 p-5 bg-light-black rounded">
+        <div class="container-fluid py-3">
+            <h3 class="display-2 fw-bold">Welcome to Blogs</h3>
+            <p class="lead">Share your personal journeys with the whole world and be a part of
+            other's experiences. Grow and Learn in our Blogs community and make connections with family,
+            friends, or someone new!</p>
+
+            <a class="btn btn-primary btn-lg fw-bold" href="{% url 'blogs:blogs' %}" role="button">Community &raquo;</a>
+        </div>
+    </div>
+{% endblock page_header %}

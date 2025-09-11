@@ -1,0 +1,23 @@
+{% extends 'blogs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+    <h3 class="display-5 fw-bold">Start a New Blog:</h3>
+{% endblock page_header %}
+
+{% block content %}
+    <form action="{% url 'blogs:new_blog' %}" method='post'>
+        {% csrf_token %}
+        <div class="form-floating mb-3">
+            <input type="text" name="text" class="font-white form-control bg-light-black pb-0 fw-bold"
+                   id="floatingInput" placeholder="Blog Title"
+                   style="color:white; padding-bottom: 1.00rem; padding-top: 1.75rem;">
+            <label class="opacity-75 pb-5" for="floatingInput">Blog Title</label>
+        </div>
+        <button type="submit" class="btn btn-primary fw-bold">Create!</button>
+    </form>
+{% endblock content %}
+
+
+
+
